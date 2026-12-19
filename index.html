@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoBotOptimusPrime — Paper Trading Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #232d40; --text: #e5e7eb; --muted: #9ca3af; --green: #22c55e; --red: #ef4444; --blue: #3b82f6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; max-width: 1120px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    h1 { font-size: 1.5rem; font-weight: 700; }
+    .badge { padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .val { font-size: 1.35rem; font-weight: 700; }
+    .pos { color: var(--green); } .neg { color: var(--red); }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+    .section h2 { font-size: 1rem; margin-bottom: 14px; color: #f3f4f6; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.75rem; }
+    .tag-long, .tag-buy { background: rgba(34,197,94,0.15); color: var(--green); }
+    .tag-short, .tag-sell { background: rgba(239,68,68,0.15); color: var(--red); }
+    .chart-wrap { position: relative; height: 260px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AutoBotOptimusPrime — Paper Dashboard</h1>
+      <div class="sub" id="subtitle">Loading dashboard_data.json...</div>
+    </div>
+    <div class="badge" id="statusBadge">STATUS</div>
+  </header>
+
+  <div class="grid" id="kpiGrid"></div>
+
+  <div class="section">
+    <h2>Equity Curve (USD)</h2>
+    <div class="chart-wrap"><canvas id="eqChart"></canvas></div>
+  </div>
+
+  <div class="section">
+    <h2>Open Positions</h2>
+    <table>
+      <thead><tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Avg Entry</th><th>Mark Price</th><th>uPnL ($)</th><th>uPnL (%)</th><th>Notional</th></tr></thead>
+      <tbody id="posBody"></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Recent Orders</h2>
+    <table>
+      <thead><tr><th>Time (ICT)</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>Notional</th><th>Verdict</th><th>Note</th></tr></thead>
+      <tbody id="ordBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    async function load() {
+      const res = await fetch("dashboard_data.json");
+      const d = await res.json();
+      document.getElementById("subtitle").textContent =
+        `CTATrendStrategy (BTC/ETH/SOL 4h) • Rung 3 Day ${d.days_elapsed}/${d.target_days} • Updated: ${d.updated_ict}`;
+      document.getElementById("statusBadge").textContent = `● ${d.status}`;
+
+      const retClass = d.total_pnl_usd >= 0 ? "pos" : "neg";
+      const kpis = [
+        ["Equity", `$${d.equity_usd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`, ""],
+        ["Total Return", `${d.total_ret_pct >= 0 ? "+" : ""}${d.total_ret_pct.toFixed(2)}%`, retClass],
+        ["Unrealized PnL", `$${d.unrealized_pnl_usd >= 0 ? "+" : ""}${d.unrealized_pnl_usd.toFixed(2)}`, d.unrealized_pnl_usd >= 0 ? "pos" : "neg"],
+        ["Gross Exposure", `$${d.gross_notional_usd.toFixed(2)}`, ""],
+        ["Max Drawdown", `${d.max_drawdown_pct.toFixed(2)}%`, d.max_drawdown_pct > 5 ? "neg" : ""],
+        ["Rung 3 Day", `${d.days_elapsed} / ${d.target_days}`, ""],
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis.map(([l, v, c]) =>
+        `<div class="card"><div class="label">${l}</div><div class="val ${c}">${v}</div></div>`
+      ).join("");
+
+      const color = d.total_pnl_usd >= 0 ? "#22c55e" : "#ef4444";
+      new Chart(document.getElementById("eqChart"), {
+        type: "line",
+        data: {
+          labels: d.equity_curve.map(p => p.t.slice(5, 16)),
+          datasets: [{ label: "Equity ($)", data: d.equity_curve.map(p => p.equity), borderColor: color, backgroundColor: color + "22", fill: true, tension: 0.25, pointRadius: 3 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { ticks: { color: "#9ca3af" }, grid: { color: "#1f2937" } }, y: { ticks: { color: "#9ca3af" }, grid: { color: "#1f2937" } } }
+        }
+      });
+
+      document.getElementById("posBody").innerHTML = d.positions.length
+        ? d.positions.map(p => {
+            const cls = p.upnl_usd >= 0 ? "pos" : "neg";
+            return `<tr><td>${p.symbol}</td><td><span class="tag tag-${p.side.toLowerCase()}">${p.side}</span></td><td>${p.qty.toFixed(5)}</td><td>$${p.avg_entry.toLocaleString()}</td><td>$${p.mark_price.toLocaleString()}</td><td class="${cls}">$${p.upnl_usd >= 0 ? "+" : ""}${p.upnl_usd.toFixed(2)}</td><td class="${cls}">${p.upnl_pct >= 0 ? "+" : ""}${p.upnl_pct.toFixed(2)}%</td><td>$${p.notional.toFixed(2)}</td></tr>`;
+          }).join("")
+        : `<tr><td colspan="8" style="color:#9ca3af">No open positions</td></tr>`;
+
+      document.getElementById("ordBody").innerHTML = d.orders.map(o =>
+        `<tr><td>${o.time}</td><td>${o.symbol}</td><td><span class="tag tag-${o.side.toLowerCase()}">${o.side}</span></td><td>${o.qty.toFixed(5)}</td><td>$${o.price.toLocaleString()}</td><td>$${o.notional.toFixed(2)}</td><td>${o.verdict}</td><td>${o.note}</td></tr>`
+      ).join("");
+    }
+    load();
+  </script>
+</body>
+</html>
