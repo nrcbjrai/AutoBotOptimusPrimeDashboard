@@ -1,0 +1,422 @@
+{
+  "updated_ict": "2026-12-27 06:38 ICT",
+  "status": "OK",
+  "days_elapsed": 14,
+  "target_days": 30,
+  "initial_equity": 10000.0,
+  "equity_usd": 9010.016803128363,
+  "cash_usd": 9188.276567893874,
+  "total_pnl_usd": -989.9831968716371,
+  "total_ret_pct": -9.899831968716367,
+  "unrealized_pnl_usd": -178.25976476551114,
+  "daily_pnl_usd": -10.481302507469081,
+  "gross_notional_usd": 6102.050238759,
+  "max_drawdown_pct": 21.02966580606916,
+  "equity_curve": [
+    {
+      "t": "2026-12-13 23:38 ICT",
+      "equity": 9998.430188707574
+    },
+    {
+      "t": "2026-12-13 23:54 ICT",
+      "equity": 9997.977530669103
+    },
+    {
+      "t": "2026-12-14 00:23 ICT",
+      "equity": 9997.977530669103
+    },
+    {
+      "t": "2026-12-14 15:58 ICT",
+      "equity": 10002.119461592112
+    },
+    {
+      "t": "2026-12-14 22:58 ICT",
+      "equity": 10028.884710454857
+    },
+    {
+      "t": "2026-12-15 19:36 ICT",
+      "equity": 10599.945094568646
+    },
+    {
+      "t": "2026-12-16 14:41 ICT",
+      "equity": 10584.273402544828
+    },
+    {
+      "t": "2026-12-17 01:53 ICT",
+      "equity": 11409.368967594943
+    },
+    {
+      "t": "2026-12-17 08:23 ICT",
+      "equity": 11017.650950662404
+    },
+    {
+      "t": "2026-12-17 17:54 ICT",
+      "equity": 10445.90188401687
+    },
+    {
+      "t": "2026-12-18 00:53 ICT",
+      "equity": 10067.323335574183
+    },
+    {
+      "t": "2026-12-18 06:33 ICT",
+      "equity": 9870.210505965495
+    },
+    {
+      "t": "2026-12-18 12:06 ICT",
+      "equity": 10503.616245274925
+    },
+    {
+      "t": "2026-12-18 21:56 ICT",
+      "equity": 10508.646093849557
+    },
+    {
+      "t": "2026-12-19 03:28 ICT",
+      "equity": 9916.82235121891
+    },
+    {
+      "t": "2026-12-19 11:57 ICT",
+      "equity": 9301.931645918978
+    },
+    {
+      "t": "2026-12-19 21:02 ICT",
+      "equity": 9274.183892871482
+    },
+    {
+      "t": "2026-12-20 02:45 ICT",
+      "equity": 9272.858987263913
+    },
+    {
+      "t": "2026-12-20 05:57 ICT",
+      "equity": 9319.981993342777
+    },
+    {
+      "t": "2026-12-20 11:47 ICT",
+      "equity": 9337.448244569941
+    },
+    {
+      "t": "2026-12-20 21:23 ICT",
+      "equity": 9318.756911182976
+    },
+    {
+      "t": "2026-12-21 02:58 ICT",
+      "equity": 9348.982940140912
+    },
+    {
+      "t": "2026-12-21 06:25 ICT",
+      "equity": 9264.712627960416
+    },
+    {
+      "t": "2026-12-21 12:21 ICT",
+      "equity": 9487.850151185568
+    },
+    {
+      "t": "2026-12-22 00:50 ICT",
+      "equity": 9586.268293255116
+    },
+    {
+      "t": "2026-12-22 09:04 ICT",
+      "equity": 9592.275919882351
+    },
+    {
+      "t": "2026-12-22 18:24 ICT",
+      "equity": 9664.81743498723
+    },
+    {
+      "t": "2026-12-23 02:12 ICT",
+      "equity": 9551.039081294994
+    },
+    {
+      "t": "2026-12-23 07:23 ICT",
+      "equity": 9116.804447938266
+    },
+    {
+      "t": "2026-12-23 18:23 ICT",
+      "equity": 9152.495731383933
+    },
+    {
+      "t": "2026-12-24 01:57 ICT",
+      "equity": 9172.130625664337
+    },
+    {
+      "t": "2026-12-24 07:12 ICT",
+      "equity": 9156.920427157476
+    },
+    {
+      "t": "2026-12-24 18:22 ICT",
+      "equity": 9079.686243967686
+    },
+    {
+      "t": "2026-12-25 01:40 ICT",
+      "equity": 8947.288379051603
+    },
+    {
+      "t": "2026-12-25 07:06 ICT",
+      "equity": 8969.030527091101
+    },
+    {
+      "t": "2026-12-25 18:27 ICT",
+      "equity": 8937.364183574908
+    },
+    {
+      "t": "2026-12-26 01:40 ICT",
+      "equity": 8986.396053978197
+    },
+    {
+      "t": "2026-12-26 06:53 ICT",
+      "equity": 8984.73720955624
+    },
+    {
+      "t": "2026-12-26 12:41 ICT",
+      "equity": 9019.918117548674
+    },
+    {
+      "t": "2026-12-26 21:51 ICT",
+      "equity": 9020.706345237957
+    },
+    {
+      "t": "2026-12-27 03:05 ICT",
+      "equity": 9010.016803128363
+    },
+    {
+      "t": "2026-12-27 06:38 ICT",
+      "equity": 9010.016803128363
+    }
+  ],
+  "positions": [
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "SHORT",
+      "qty": 0.04275854453469766,
+      "avg_entry": 46845.166197033876,
+      "mark_price": 49499.5,
+      "upnl_usd": -113.49545012408043,
+      "upnl_pct": -5.666185048424888,
+      "notional": 2116.5265751952666,
+      "updated": "2026-12-26 12:41 ICT"
+    },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "side": "LONG",
+      "qty": 1.1911924732687895,
+      "avg_entry": 1562.5774869533707,
+      "mark_price": 1581.35,
+      "upnl_usd": 22.36167624548489,
+      "upnl_pct": 1.201381256505285,
+      "notional": 1883.6922176036003,
+      "updated": "2026-12-26 12:41 ICT"
+    },
+    {
+      "symbol": "SOL/USDT:USDT",
+      "side": "SHORT",
+      "qty": 34.850463371914,
+      "avg_entry": 57.810004807478954,
+      "mark_price": 60.31,
+      "upnl_usd": -87.12599088691589,
+      "upnl_pct": -4.324502654595208,
+      "notional": 2101.831445960134,
+      "updated": "2026-12-26 12:41 ICT"
+    }
+  ],
+  "orders": [
+    {
+      "time": "2026-12-26 12:41 ICT",
+      "symbol": "SOL/USDT:USDT",
+      "side": "SELL",
+      "qty": 4.234674947390886,
+      "price": 59.933018000000004,
+      "notional": 253.79684984612703,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000003 fee=$0.1396 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-26 12:41 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "qty": 0.11877938949546296,
+      "price": 1563.70335,
+      "notional": 185.73572926501024,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000002 fee=$0.1022 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-26 12:41 ICT",
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.002864411189138709,
+      "price": 49019.9311,
+      "notional": 140.41323913364857,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000001 fee=$0.0772 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-25 07:06 ICT",
+      "symbol": "SOL/USDT:USDT",
+      "side": "SELL",
+      "qty": 1.109162097631934,
+      "price": 61.252424000000005,
+      "notional": 67.93886708888063,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000004 fee=$0.0374 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-25 07:06 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "qty": 1.0724130837733266,
+      "price": 1562.4527875,
+      "notional": 1675.5948120931052,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000003 fee=$0.9216 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-25 07:06 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "qty": 1.0233017007089162,
+      "price": 1562.4527875,
+      "notional": 1598.860594726137,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000002 fee=$0.8794 realized=$-38.60"
+    },
+    {
+      "time": "2026-12-25 07:06 ICT",
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.0015060095517593422,
+      "price": 49263.321525,
+      "notional": 74.19103276804161,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000001 fee=$0.0408 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-24 07:12 ICT",
+      "symbol": "SOL/USDT:USDT",
+      "side": "SELL",
+      "qty": 3.7941706818171177,
+      "price": 59.1633645,
+      "notional": 224.47590302355965,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000004 fee=$0.1235 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-24 07:12 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "qty": 1.0233017007089162,
+      "price": 1524.7335610000002,
+      "notional": 1560.2624460992624,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000003 fee=$0.8581 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-24 07:12 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.9251484798885979,
+      "price": 1524.7335610000002,
+      "notional": 1410.604936194279,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000002 fee=$0.7758 realized=$-20.69"
+    },
+    {
+      "time": "2026-12-24 07:12 ICT",
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.006386476141728978,
+      "price": 47033.725295000004,
+      "notional": 300.37976445315223,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000001 fee=$0.1652 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-23 07:23 ICT",
+      "symbol": "SOL/USDT:USDT",
+      "side": "BUY",
+      "qty": 2.878510606013112,
+      "price": 60.4371845,
+      "notional": 173.96907658082125,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000004 fee=$0.0957 realized=$-9.57"
+    },
+    {
+      "time": "2026-12-23 07:23 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "qty": 0.9251484798885979,
+      "price": 1547.09588,
+      "notional": 1431.2934016239128,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000003 fee=$0.7872 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-23 07:23 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "BUY",
+      "qty": 1.0403637805885546,
+      "price": 1547.09588,
+      "notional": 1609.5425186497769,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000002 fee=$0.8852 realized=$-98.35"
+    },
+    {
+      "time": "2026-12-23 07:23 ICT",
+      "symbol": "BTC/USDT:USDT",
+      "side": "BUY",
+      "qty": 0.08069734181064636,
+      "price": 48065.6198,
+      "notional": 3878.7677503411714,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000001 fee=$2.1333 realized=$-126.42"
+    },
+    {
+      "time": "2026-12-22 09:04 ICT",
+      "symbol": "SOL/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.6600198047898047,
+      "price": 58.03387300000001,
+      "notional": 38.30350552865632,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000003 fee=$0.0211 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-22 09:04 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.019294080482409548,
+      "price": 1487.1104990000001,
+      "notional": 28.692429653942227,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000002 fee=$0.0158 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-22 09:04 ICT",
+      "symbol": "BTC/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.0025182219755175705,
+      "price": 45005.038615000005,
+      "notional": 113.33267724930985,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000001 fee=$0.0623 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-21 12:21 ICT",
+      "symbol": "SOL/USDT:USDT",
+      "side": "SELL",
+      "qty": 1.052857406814237,
+      "price": 58.9434635,
+      "notional": 62.05906212925962,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000003 fee=$0.0341 realized=$+0.00"
+    },
+    {
+      "time": "2026-12-21 12:21 ICT",
+      "symbol": "ETH/USDT:USDT",
+      "side": "SELL",
+      "qty": 0.05826215066619267,
+      "price": 1503.862957,
+      "notional": 87.61829018204003,
+      "verdict": "FILLED",
+      "note": "id=PAPER-000002 fee=$0.0482 realized=$+0.00"
+    }
+  ]
+}
